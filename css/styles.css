@@ -475,6 +475,11 @@ em.accent{font-style:italic;color:var(--kd-700)}
   /* Full-width tap targets for primary actions. */
   .btn{min-height:44px}
   .opt{min-height:46px}
+
+  /* Closing footers: buttons first, KD logo centered underneath. */
+  .slide-footer{flex-direction:column;align-items:center;gap:16px}
+  .slide-footer > .row{order:1;justify-content:center}
+  .slide-footer > img{order:2;display:block;margin:0 auto}
   .quiz__opts .opt{justify-content:flex-start}
 }
 
