@@ -1,6 +1,6 @@
 # Developing Taste in Vibe Coding
 
-An interactive 20-slide workshop deck by KD, teaching beginners that AI amplifies taste rather than creating it.
+An interactive 19-slide workshop deck by KD, teaching beginners that AI amplifies taste rather than creating it.
 
 ## Run locally
 
@@ -30,7 +30,7 @@ Or upload `kd-vibe-coding-cloudflare.zip` as a Direct Upload. Deep links like `#
 
 ## Structure
 
-- `index.html` — all 20 slides
+- `index.html` — all 19 slides
 - `css/styles.css` — design system (Dusty Lavender `#C9A0DC`, Light Academia × Japandi × Bento)
 - `css/components.css` — interactive widgets
 - `js/deck.js` — navigation, quizzes, mood board, fit-to-viewport engine

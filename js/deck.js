@@ -701,32 +701,7 @@
   }
 
   /* ======================================================================
-     10. PAGE 10 — LEGO
-     ====================================================================== */
-  var brickData = {
-    colour:  '<b>Colour</b> &mdash; five values, named, with roles. "Primary", "ink", "paper". A system never says "a nice purple".',
-    type:    '<b>Type</b> &mdash; three families and a fixed scale. 14 / 16 / 20 / 32 / 56. No new sizes at 3am.',
-    space:   '<b>Space</b> &mdash; one unit, one rhythm. 4 / 8 / 12 / 16 / 24 / 32 / 48. Everything aligns because nothing is arbitrary.',
-    radius:  '<b>Radius</b> &mdash; a card is 20, a button is a pill, an input is 14. Consistency you can feel without seeing.',
-    button:  '<b>Button</b> &mdash; built from the tokens below it. Change the accent once and every button in the product follows.',
-    card:    '<b>Card</b> &mdash; surface, border, shadow, radius, padding. All inherited. Nothing invented locally.',
-    input:   '<b>Input</b> &mdash; label above, error below, focus ring defined once. The boring parts are already solved.',
-    page:    '<b>A whole page</b> &mdash; and this is the point. The page is not designed. It is <b>assembled</b> from decisions that were made once, correctly.'
-  };
-  var bricks = $$('[data-brick]');
-  var brickInitial = bricks.filter(function (b) { return b.classList.contains('is-on'); })[0] || bricks[0];
-  function selectBrick(b) {
-    bricks.forEach(function (x) { x.classList.toggle('is-on', x === b); });
-    var out = $('[data-lego-out]');
-    out.innerHTML = brickData[b.dataset.brick] || '';
-  }
-  bricks.forEach(function (b) {
-    b.addEventListener('click', function () { selectBrick(b); });
-  });
-  registerReset(bricks[0], function () { selectBrick(brickInitial); });
-
-  /* ======================================================================
-     11. PAGE 11 — TAILWIND TOGGLE
+     10. PAGE 10 — TAILWIND TOGGLE
      ====================================================================== */
   var twCode = {
     messy:
@@ -799,7 +774,7 @@
   registerReset(twButtons[0], function () { setTW('tailwind'); });
 
   /* ======================================================================
-     12. PAGE 15 — TIMELINE
+     11. PAGE 14 — TIMELINE
      ====================================================================== */
   var tlData = {
     spec:      { p: 'Direction', t: 'Specification', b: 'Write down what you are building and who it is for, in plain sentences. This is the artefact every later step is measured against \u2014 and the one that stops you building the wrong thing beautifully.', o: 'Output: a one-page brief you would be happy to hand to a stranger.' },
@@ -868,7 +843,7 @@
   });
 
   /* ======================================================================
-     13. PAGE 16 — QUESTIONS
+     12. PAGE 15 — QUESTIONS
      ====================================================================== */
   var qData = {
     who:    { l: '01 \u00b7 Who is it for?', w: '"Everyone who wants to learn."', s: '"A woman in her first year of a tech job, working nights, who needs a mentor in the same field and has twenty minutes."' },
@@ -894,7 +869,7 @@
   registerReset(qCards[0], function () { selectQ(qInitial); });
 
   /* ======================================================================
-     14. PAGE 17 — FINAL TASTE CHALLENGE
+     13. PAGE 16 — FINAL TASTE CHALLENGE
      ====================================================================== */
   var fc = {
     style: 1, colour: 1, type: 1, mood: 1
