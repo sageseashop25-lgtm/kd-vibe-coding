@@ -29,11 +29,11 @@
   .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
     padding:20px 22px;margin:16px 0;box-shadow:0 8px 24px -18px rgba(30,27,24,.35)}
   .links{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-  a.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  a.btn,button.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
     padding:11px 16px;border-radius:999px;border:1px solid var(--line);
     background:var(--surface);color:var(--ink);font-weight:600;font-size:14px}
-  a.btn:hover{border-color:var(--kd);background:var(--kd100)}
-  a.btn.primary{background:var(--kd700);border-color:var(--kd700);color:#fff}
+  a.btn:hover,button.btn:hover{border-color:var(--kd);background:var(--kd100)}
+  a.btn.primary,button.btn.primary{background:var(--kd700);border-color:var(--kd700);color:#fff}
   ul,ol{padding-left:22px;margin:10px 0}
   li{margin:8px 0}
   .phase{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -51,6 +51,26 @@
   .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
   .stat b{display:block;font-family:Georgia,serif;font-size:30px;color:var(--kd700)}
   .stat span{font-size:13px;color:var(--muted)}
+  .drop{border:2px dashed var(--kd);border-radius:16px;padding:26px 18px;text-align:center;
+    background:var(--surface);cursor:pointer;transition:.18s}
+  .drop:hover,.drop.drag{background:var(--kd100);border-color:var(--kd700)}
+  .drop input{display:none}
+  .drop b{display:block;font-size:18px}
+  .drop span{font-size:13px;color:var(--muted)}
+  .wrapup-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:16px 0}
+  .shot{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:10px;display:flex;flex-direction:column;gap:8px}
+  .shot img{width:100%;height:140px;object-fit:cover;border-radius:9px;background:var(--kd100)}
+  .shot input{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;
+    font:inherit;font-size:13px}
+  .shot__row{display:flex;gap:8px}
+  .mini{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:8px;
+    padding:7px 9px;font:600 12px/1.2 ui-monospace,monospace;cursor:pointer;text-align:center;
+    text-decoration:none;color:var(--ink)}
+  .mini:hover{border-color:var(--kd);background:var(--kd100)}
+  .mini.danger{color:#9B3D3D}
+  .empty{font-size:13px;color:var(--muted)}
   footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
     font-size:13px;color:var(--muted)}
   @media print{.copy{display:none}body{background:#fff}a.btn{border-color:#ccc}}
@@ -71,6 +91,7 @@
   <a class="btn" href="index.html">Open the deck ↗</a>
   <a class="btn" href="presenter-script.html">Presenter script (full EN/MS cues) ↗</a>
   <a class="btn" href="prompt-log.html">See my prompts ↗</a>
+  <a class="btn" href="#wrap">Wrap-up station ↗</a>
   <a class="btn" href="https://rakyatdigital.gov.my/" target="_blank" rel="noopener noreferrer">MyRakyat Digital ↗</a>
   <a class="btn" href="https://krackeddevs.com/showcase" target="_blank" rel="noopener noreferrer">KD Showcase ↗</a>
 </div>
@@ -223,6 +244,36 @@ The rule I'd keep: AI can generate. Taste decides.
 
 See you in the next one.</pre></div>
 
+<h2 id="wrap">8. Wrap-up station — screenshots &amp; recap</h2>
+<p class="lead">After the session, collect the strongest screenshots here, add a short caption, and download a single recap file you can send to the team. Nothing is uploaded — everything stays in this browser tab.</p>
+
+<div class="card">
+  <div class="phase">1 · Collect</div>
+  <ul>
+    <li>Screenshot the best 3–5 builds from <code>#showcase</code> before the channel moves on.</li>
+    <li>Include the builder's name and one line about what they changed after feedback.</li>
+    <li>Skip private links — ask the builder to make the V0 project Public first.</li>
+  </ul>
+
+  <div class="phase">2 · Add screenshots</div>
+  <label class="drop" id="drop">
+    <b>Drop screenshots here, or click to browse</b>
+    <span>PNG, JPG or WEBP · you can select multiple files</span>
+    <input id="shotInput" type="file" accept="image/*" multiple>
+  </label>
+
+  <div class="wrapup-actions">
+    <a class="btn primary" href="#" id="downloadRecap">Download recap page ↗</a>
+    <button class="btn" type="button" id="clearShots">Clear all</button>
+    <a class="btn" href="#t3">Jump to closing message</a>
+  </div>
+
+  <p class="empty" id="shotEmpty">No screenshots added yet.</p>
+  <div class="shots" id="shots"></div>
+
+  <div class="note"><b>Privacy note:</b> this tool runs entirely in your browser. "Download recap page" saves one HTML file with the images embedded inside it — send that file to your team, or hand back the individual downloads.</div>
+</div>
+
 <footer>Co-host brief forDeveloping Taste in Vibe Coding · Share this page with your co-host · <a href="index.html">Back to the deck</a></footer>
 
 </div>
@@ -239,6 +290,102 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
     }
   });
 });
+
+(function(){
+  var input=document.getElementById('shotInput');
+  var drop=document.getElementById('drop');
+  var box=document.getElementById('shots');
+  var empty=document.getElementById('shotEmpty');
+  var recap=document.getElementById('downloadRecap');
+  var clear=document.getElementById('clearShots');
+  if(!input||!box||!recap||!clear) return;
+
+  var shots=[];
+  function esc(s){
+    return String(s||'').replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function render(){
+    box.textContent='';
+    shots.forEach(function(s){
+      var card=document.createElement('div');card.className='shot';
+      var img=document.createElement('img');img.src=s.src;img.alt=s.name;
+      var cap=document.createElement('input');cap.type='text';
+      cap.placeholder='Name + one-line takeaway';cap.value=s.caption;
+      cap.addEventListener('input',function(){s.caption=cap.value;});
+      var row=document.createElement('div');row.className='shot__row';
+      var dl=document.createElement('a');dl.className='mini';dl.href=s.src;
+      dl.download=s.name;dl.textContent='Download';
+      var rm=document.createElement('button');rm.type='button';
+      rm.className='mini danger';rm.textContent='Remove';
+      rm.addEventListener('click',function(){
+        shots=shots.filter(function(x){return x.id!==s.id;});render();
+      });
+      row.appendChild(dl);row.appendChild(rm);
+      card.appendChild(img);card.appendChild(cap);card.appendChild(row);
+      box.appendChild(card);
+    });
+    empty.style.display=shots.length?'none':'block';
+  }
+  function addFiles(files){
+    Array.prototype.forEach.call(files,function(f){
+      if(!/^image\//.test(f.type)) return;
+      var reader=new FileReader();
+      reader.onload=function(e){
+        shots.push({id:Date.now()+Math.random(),name:f.name,src:e.target.result,caption:''});
+        render();
+      };
+      reader.readAsDataURL(f);
+    });
+  }
+  input.addEventListener('change',function(){addFiles(this.files);this.value='';});
+  ['dragenter','dragover'].forEach(function(ev){
+    drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag');});
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('drag');});
+  });
+  drop.addEventListener('drop',function(e){addFiles(e.dataTransfer.files);});
+  clear.addEventListener('click',function(){
+    if(!shots.length) return;
+    if(window.confirm('Remove all screenshots from this page?')){
+      shots=[];render();
+    }
+  });
+  recap.addEventListener('click',function(e){
+    e.preventDefault();
+    if(!shots.length){window.alert('Add at least one screenshot first.');return;}
+    var fig=shots.map(function(s){
+      return '<figure><img src="'+s.src+'" alt="'+esc(s.name)+'"><figcaption>'+
+        esc(s.caption||s.name)+'</figcaption></figure>';
+    }).join('');
+    var html='<!doctype html><html lang="en"><head><meta charset="utf-8">'+
+      '<meta name="viewport" content="width=device-width,initial-scale=1">'+
+      '<title>Developing Taste in Vibe Coding — Screenshot Recap</title>'+
+      '<style>body{font-family:system-ui,sans-serif;background:#FBF9F6;color:#1E1B18;'+
+      'margin:0;padding:32px 20px;max-width:1000px;margin-inline:auto}'+
+      'h1{font-family:Georgia,serif}h2{color:#8B5BA6;font-size:15px;letter-spacing:.08em;'+
+      'text-transform:uppercase;margin-top:36px}.grid{display:grid;'+
+      'grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}'+
+      'figure{margin:0;background:#fff;border:1px solid #E8E0D6;border-radius:14px;padding:10px}'+
+      'img{width:100%;height:auto;border-radius:9px;display:block}'+
+      'figcaption{font-size:13px;color:#4A4440;padding:10px 4px 2px}'+
+      'footer{margin-top:40px;font-size:12px;color:#6F6862}</style></head><body>'+
+      '<h1>Developing Taste in Vibe Coding</h1>'+
+      '<h2>Screenshot recap &middot; '+esc(new Date().toLocaleDateString())+'</h2>'+
+      '<div class="grid">'+fig+'</div>'+
+      '<footer>Collected by the co-host team &middot; AI can generate. Taste decides.</footer>'+
+      '</body></html>';
+    var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;
+    a.download='developing-taste-recap.html';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    window.setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  });
+  render();
+})();
 </script>
 </body>
 </html>
