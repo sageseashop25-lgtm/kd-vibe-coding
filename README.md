@@ -30,7 +30,7 @@ Or upload `kd-vibe-coding-cloudflare.zip` as a Direct Upload. Deep links like `#
 
 ## Structure
 
-- `index.html` — all 21 slides
+- `index.html` — all 22 slides
 - `presenter-script.html` — full bilingual presenter run sheet (readable version)
 - `presenter-script.md` — same script, raw Markdown source
 - `prompt-log.html` — KD's prompts from the planning chat, shared for the team

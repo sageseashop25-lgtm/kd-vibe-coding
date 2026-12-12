@@ -1,6 +1,6 @@
 # Presenter Script — Developing Taste in Vibe Coding
 
-**Format:** 21 slides · ~43 minutes · bilingual (English `EN` / Malay `MS`)
+**Format:** 22 slides · ~45 minutes · bilingual (English `EN` / Malay `MS`)
 **How to use:** Each slide block starts with a **cue line** (slide number, time, what to click). Read the `EN` line, then the `MS` line — or switch mid-sentence. Lines in *italics* are stage directions, not spoken.
 
 **Keyboard:** `→` / `Space` = next · `←` = back · `C` = slide grid · `F` = fullscreen · `R` = reset deck.
@@ -29,9 +29,10 @@
 | 16 | Ask Better Questions | 2:00 | 31:00 |
 | 17 | Final Taste Challenge | 3:30 | 34:30 |
 | 18 | Resources | 1:30 | 36:00 |
-| 19 | The 10 Rules | 2:00 | 38:00 |
-| 20 | MyRakyat Digital | 5:00 | 43:00 |
-| 21 | Feedback / QR | 0:30 | 43:30 |
+| 19 | AI in the Creative World | 2:00 | 38:00 |
+| 20 | The 10 Rules | 2:00 | 40:00 |
+| 21 | MyRakyat Digital | 5:00 | 45:00 |
+| 22 | Feedback / QR | 0:30 | 45:30 |
 
 *Buffer: trim the interactive slides (07, 10, 17) if you need to land under 40 minutes.*
 
@@ -219,7 +220,17 @@
 
 ---
 
-## Slide 19 — The 10 Rules · 2:00
+## Slide 19 — AI in the Creative World · 2:00
+
+*Cue: click through the five Min Miaa builds. Let the work speak; name one design decision per project.*
+
+**EN:** "One more resources page — this one is for play. Min Miaa built these five experiments with AI. First, a gallery of three.js — notice how depth and motion change the feel of a page. Second, an illustration journey — look at how each step builds on the last. Third, 'Do you remember your last dream' — atmosphere made from small decisions, not one big effect. Fourth, 'About Beach, Tulum' — a strong sense of place through pacing, texture and restraint. Fifth, the Digital Inspiration Lab — a playground of digital ideas. Don't collect them. Take one decision from each — a transition, a texture, a way of setting a mood — and write it into DESIGN.md. AI can generate worlds. Taste decides which details are worth keeping."
+
+**MS:** "Satu lagi halaman rujukan — kali ini untuk bereksperimen. Min Miaa bina lima projek ini dengan AI. Pertama, galeri three.js — perhatikan bagaimana kedalaman dan pergerakan ubah rasa sesuatu halaman. Kedua, perjalanan ilustrasi — tengok bagaimana setiap langkah bina pada langkah sebelumnya. Ketiga, 'Do you remember your last dream' — suasana dibina daripada keputusan kecil, bukan satu kesan besar. Keempat, 'About Beach, Tulum' — rasa tempat yang kuat melalui rentak, tekstur dan kekangan. Kelima, Digital Inspiration Lab — taman permainan idea digital. Jangan sekadar kumpul. Ambil satu keputusan daripada setiap satu — peralihan, tekstur, cara membawa mood — dan tulis dalam DESIGN.md. AI boleh hasilkan dunia. Citarasa yang tentukan detail mana patut disimpan."
+
+---
+
+## Slide 20 — The 10 Rules · 2:00
 
 *Cue: read the ten rules with rhythm — short lines, pause between each.*
 
@@ -229,7 +240,7 @@
 
 ---
 
-## Slide 20 — MyRakyat Digital · 5:00
+## Slide 21 — MyRakyat Digital · 5:00
 
 *Cue: this is the 5-minute segment. Work through the three hubs, then the numbers, then the call to action.*
 
@@ -239,7 +250,7 @@
 
 ---
 
-## Slide 21 — Feedback / QR · 0:30
+## Slide 22 — Feedback / QR · 0:30
 
 *Cue: hold on this slide. Point at the QR. Do not advance until scans slow down.*
 
@@ -255,16 +266,16 @@
 
 | Ref | What it points to |
 |---|---|
-| `S01–S21` | Slide number in the deck counter (top-right `01 / 21`) |
+| `S01–S22` | Slide number in the deck counter (top-right `01 / 22`) |
 | `→ Space PgDn` | Next slide · `← PgUp Backspace` previous · `Home`/`End` first/last |
 | `C` | Slide grid — click any page to jump · `F` fullscreen · `Esc` close overlay · `R` reset whole deck |
-| `~43:30` | Total speaking time; trim S07, S10, S17 to land under 40 min |
+| `~45:30` | Total speaking time; trim S07, S10, S17, S19 to land under 40 min |
 
 ## B. Primary sources (facts & figures)
 
 | Source | Used on | URL |
 |---|---|---|
-| MyRakyat Digital — hubs, 2024 launch, Ministry of Digital, MD2030, 0.9M users / 0.9M certificates / 2.9M learning minutes | S20 | https://rakyatdigital.gov.my/ |
+| MyRakyat Digital — hubs, 2024 launch, Ministry of Digital, MD2030, 0.9M users / 0.9M certificates / 2.9M learning minutes | S21 | https://rakyatdigital.gov.my/ |
 | Rakyat Digital Builders — showcase programme | S15, S18, S20 | https://rakyatdigital.gov.my/rakyat-builders |
 | Kracked Devs — hosting community | S01 | https://krackeddevs.com/ |
 | KD Showcase — community work gallery | S15, S18 | https://krackeddevs.com/showcase |
