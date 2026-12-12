@@ -236,36 +236,47 @@
   $$('[data-quiz]').forEach(function (quiz) {
     var opts = $$('.opt', quiz);
     var explain = $('.explain', quiz);
-    var answered = false;
+    var chosen = null;        // currently chosen option, or null
     var chosenCorrect = false;
 
-    opts.forEach(function (opt) {
-      opt.addEventListener('click', function () {
-        if (answered) return;
-        answered = true;
-        var isRight = opt.dataset.correct === 'true';
-        chosenCorrect = isRight;
+    function choose(opt) {
+      var isRight = opt.dataset.correct === 'true';
+      if (opt === chosen) return;           // re-tapping the same option: no change
 
-        opts.forEach(function (o) {
-          o.classList.add('is-locked');
-          if (o.dataset.correct === 'true') o.classList.add('is-correct');
-        });
-        if (!isRight) opt.classList.add('is-wrong');
+      // keep the running score in sync when the answer is changed
+      if (!chosen) score.answered++;
+      if (chosenCorrect && !isRight) score.correct--;
+      else if (!chosenCorrect && isRight) score.correct++;
 
-        score.answered++;
-        if (isRight) score.correct++;
-        if (explain) explain.classList.add('is-shown');
+      chosen = opt;
+      chosenCorrect = isRight;
+
+      opts.forEach(function (o) {
+        o.classList.remove('is-locked', 'is-correct', 'is-wrong');
+        o.setAttribute('aria-pressed', o === chosen ? 'true' : 'false');
+        if (o.dataset.correct === 'true') o.classList.add('is-correct');
       });
+      if (!isRight) opt.classList.add('is-wrong');
+
+      if (explain) explain.classList.add('is-shown');
+    }
+
+    opts.forEach(function (opt) {
+      opt.setAttribute('aria-pressed', 'false');
+      opt.addEventListener('click', function () { choose(opt); });
     });
 
     registerReset(quiz, function () {
-      if (answered) {
+      if (chosen) {
         score.answered--;
         if (chosenCorrect) score.correct--;
       }
-      answered = false;
+      chosen = null;
       chosenCorrect = false;
-      opts.forEach(function (o) { o.classList.remove('is-locked', 'is-correct', 'is-wrong'); });
+      opts.forEach(function (o) {
+        o.classList.remove('is-locked', 'is-correct', 'is-wrong');
+        o.setAttribute('aria-pressed', 'false');
+      });
       if (explain) explain.classList.remove('is-shown');
     });
   });
@@ -341,34 +352,40 @@
     var result = $('.vote__result', vote);
     var chip = $('[data-pair-state="' + pair + '"]');
     var chipInitial = chip ? { text: chip.textContent, cls: chip.className } : null;
-    var done = false;
+    var chosen = null;                 // currently chosen side, or null
     var chosenCorrect = false;
 
     function castVote(side) {
-        if (done) return;
-        done = true;
-        var isRight = side.dataset.correct === 'true';
-        chosenCorrect = isRight;
+      var isRight = side.dataset.correct === 'true';
+      if (side === chosen) return;     // re-tapping the same side: no change
 
-        sides.forEach(function (s) {
-          s.classList.add('is-locked');
-          if (s.dataset.correct === 'true') s.classList.add('is-correct');
-        });
-        if (!isRight) side.classList.add('is-wrong');
+      // keep the running score in sync when the vote is changed
+      if (!chosen) score.answered++;
+      if (chosenCorrect && !isRight) score.correct--;
+      else if (!chosenCorrect && isRight) score.correct++;
 
-        var copy = voteCopy[pair];
-        result.innerHTML = isRight ? copy.good : copy.bad;
-        result.classList.add('is-shown');
+      chosen = side;
+      chosenCorrect = isRight;
 
-        if (chip) {
-          chip.textContent = isRight ? 'Correct' : 'Revealed';
-          chip.className = 'chip ' + (isRight ? 'chip--good' : 'chip--bad');
-        }
-        score.answered++;
-        if (isRight) score.correct++;
+      sides.forEach(function (s) {
+        s.classList.remove('is-locked', 'is-correct', 'is-wrong');
+        s.setAttribute('aria-pressed', s === chosen ? 'true' : 'false');
+        if (s.dataset.correct === 'true') s.classList.add('is-correct');
+      });
+      if (!isRight) side.classList.add('is-wrong');
+
+      var copy = voteCopy[pair];
+      result.innerHTML = isRight ? copy.good : copy.bad;
+      result.classList.add('is-shown');
+
+      if (chip) {
+        chip.textContent = isRight ? 'Correct' : 'Revealed';
+        chip.className = 'chip ' + (isRight ? 'chip--good' : 'chip--bad');
+      }
     }
 
     sides.forEach(function (side) {
+      side.setAttribute('aria-pressed', 'false');
       side.addEventListener('click', function () { castVote(side); });
       side.addEventListener('keydown', function (e) {
         if (e.target !== side) return;
@@ -377,13 +394,16 @@
     });
 
     registerReset(vote, function () {
-      if (done) {
+      if (chosen) {
         score.answered--;
         if (chosenCorrect) score.correct--;
       }
-      done = false;
+      chosen = null;
       chosenCorrect = false;
-      sides.forEach(function (s) { s.classList.remove('is-locked', 'is-correct', 'is-wrong'); });
+      sides.forEach(function (s) {
+        s.classList.remove('is-locked', 'is-correct', 'is-wrong');
+        s.setAttribute('aria-pressed', 'false');
+      });
       if (result) { result.innerHTML = ''; result.classList.remove('is-shown'); }
       if (chip && chipInitial) { chip.textContent = chipInitial.text; chip.className = chipInitial.cls; }
     });
