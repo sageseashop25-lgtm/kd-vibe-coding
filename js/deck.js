@@ -31,8 +31,8 @@
   var elOvGrid= $('#ovGrid');
   var elHelp  = $('#help');
   var elLb    = $('#lightbox');
-  var btnPrev = $('[data-prev]');
-  var btnNext = $('[data-next]');
+  var btnPrev = $$('[data-prev]');
+  var btnNext = $$('[data-next]');
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -114,8 +114,8 @@
     elTot.textContent = pad(total);
     var rc = $('#railCount');
     if (rc) rc.textContent = pad(cur + 1) + ' / ' + pad(total);
-    btnPrev.disabled = cur === 0;
-    btnNext.disabled = cur === total - 1;
+    btnPrev.forEach(function (b) { b.disabled = cur === 0; });
+    btnNext.forEach(function (b) { b.disabled = cur === total - 1; });
     if (history.replaceState) history.replaceState(null, '', '#p' + cur);
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
@@ -129,12 +129,8 @@
   function next() { go(cur + 1); }
   function prev() { go(cur - 1); }
 
-  btnNext.addEventListener('click', next);
-  btnPrev.addEventListener('click', prev);
-  $$('[data-next]').forEach(function (b) {
-    if (b.closest('.rail')) return;
-    b.addEventListener('click', next);
-  });
+  btnNext.forEach(function (b) { b.addEventListener('click', next); });
+  btnPrev.forEach(function (b) { b.addEventListener('click', prev); });
   $$('[data-goto]').forEach(function (b) {
     b.addEventListener('click', function (e) { e.preventDefault(); go(+b.dataset.goto); });
   });
