@@ -200,7 +200,6 @@
     $('#lbImg').src = img.src;
     $('#lbImg').alt = img.alt;
     $('#lbTitle').textContent = btn.dataset.title || '';
-    $('#lbCaption').textContent = btn.dataset.caption || '';
     elLb.classList.add('is-open');
     $('[data-close-lightbox]').focus();
   }

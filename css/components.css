@@ -753,7 +753,6 @@ body{font-size:17px}
   display:block;max-width:100%;max-height:min(62dvh,620px);
   width:auto;height:auto;object-fit:contain;background:#fff;
 }
-.lightbox__caption{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--ink-2)}
 
 /* ---------- Apple HIG sizing: 44pt targets + readable type scale ---------- */
 .vote__label{font-size:13px;padding:9px 12px}
