@@ -787,7 +787,7 @@
     v0:        { p: 'Building', t: 'V0', b: 'Turn the chosen layout into working components. This is where structure becomes real, and where DESIGN.md starts earning its keep.', o: 'Output: a running component set.' },
     vibe:      { p: 'Building', t: 'Vibe Coding', b: 'Now you code \u2014 with the model, against the system. Because direction and rules already exist, you spend your attention on decisions instead of instructions.', o: 'Output: a working product you can click through.' },
     deploy:    { p: 'Shipping', t: 'Deploy', b: 'Put it somewhere a stranger can reach it. Unshipped work teaches you nothing about your taste, because you never watch anyone use it.', o: 'Output: a live URL.' },
-    showcase:  { p: 'Shipping', t: 'KD Showcase', b: 'Publish it, get it in front of people who design, and let them tell you what they see. This is the loop that actually builds taste.', o: 'Output: feedback you did not expect.' }
+    showcase:  { p: 'Shipping', t: 'Showcase your work', b: 'Publish it where people who design can see it, and let them tell you what they notice. You can showcase at two sites: KD Showcase for the community, and Rakyat Digital for the wider builder audience. This is the loop that actually builds taste.', o: 'Output: feedback you did not expect.' }
   };
   // Tool links surfaced on the relevant workflow steps.
   var L = 'https://';
@@ -801,7 +801,10 @@
     stitch:   [{ t: 'Google Stitch \u2014 make the wireframe', u: L + 'stitch.google.com/' }],
     v0:       [{ t: 'V0 \u2014 build apps + deploy', u: L + 'v0.app/' }],
     deploy:   [{ t: 'V0 \u2014 build apps + deploy', u: L + 'v0.app/' }],
-    showcase: [{ t: 'KD Showcase \u2014 community work', u: L + 'krackeddevs.com/showcase' }]
+    showcase: [
+      { t: 'KD Showcase \u2014 community work', u: L + 'krackeddevs.com/showcase' },
+      { t: 'Rakyat Digital \u2014 builders', u: L + 'rakyatdigital.gov.my/rakyat-builders' }
+    ]
   };
   var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-link"/></svg>';
   function renderTools(step) {
