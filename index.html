@@ -187,7 +187,7 @@
           <div class="quiz" data-quiz>
             <div class="quiz__q">Which is better UX?</div>
             <div class="quiz__opts quiz__opts--2" style="grid-template-columns:1fr">
-              <button class="opt" data-correct="false">
+              <button class="opt" data-correct="false" data-explain-title="Gold handle &mdash; pretty, but unclear" data-explain-body="It looks premium, but the shape gives no clue what to do. Users must stop, guess, or read a label before they can act. That hesitation is bad affordance, and beauty does not repay it.">
                 <span class="opt__key">A</span><span>Gold handle</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg>
               </button>
@@ -294,15 +294,15 @@
                 <span class="opt__key">A</span><span>Purple button</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
               </button>
-              <button class="opt" data-correct="false">
+              <button class="opt" data-correct="false" data-explain-title="Fast checkout &mdash; this is UX, not UI" data-explain-body="Speed is something you experience through a sequence of steps. You cannot point to one colour or button and call it fast. It lives in the flow, the saved details and the time between actions.">
                 <span class="opt__key">B</span><span>Fast checkout</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg>
               </button>
-              <button class="opt" data-correct="false">
+              <button class="opt" data-correct="false" data-explain-title="Good search &mdash; behaviour you feel, not see" data-explain-body="Search quality is measured by how quickly someone finds the right answer. That happens over time, across results and refinements. It is UX because you can feel it, but you cannot screenshot it.">
                 <span class="opt__key">C</span><span>Good search</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg>
               </button>
-              <button class="opt" data-correct="false">
+              <button class="opt" data-correct="false" data-explain-title="Clear navigation &mdash; a result of UX decisions" data-explain-body="Navigation is the path people take through a product, not the colour of the menu. Clarity comes from grouping, labels and order working together. You can screenshot the menu, but the clarity is in how it behaves.">
                 <span class="opt__key">D</span><span>Clear navigation</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg>
               </button>
@@ -492,13 +492,13 @@
           <div class="quiz" data-quiz>
             <div class="quiz__q">Which feels least trustworthy?</div>
             <div class="quiz__opts" style="grid-template-columns:1fr">
-              <button class="opt" data-correct="false" data-explain-title="Site A &mdash; still a product you can read" data-explain-body="One clear offer, one primary action. It looks generic, but you can tell what it does. Site C is worse: nine equal pastel cards, three competing actions, nothing to read first."><span class="opt__key">A</span><span>Site A</span>
+              <button class="opt" data-correct="false" data-explain-title="Site A &mdash; still a product you can read" data-explain-body="One clear offer and one primary action make it legible, even if it is generic. You can tell what it does within a few seconds. Site C is worse because nine equal cards and three competing actions give you nothing to read first."><span class="opt__key">A</span><span>Site A</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
-              <button class="opt" data-correct="false" data-explain-title="Site B &mdash; generic, but credible" data-explain-body="Three concrete proof points (10x, 99%, 24/7) and one next step. It reads like a real product. Site C has no proof, no focus and no hierarchy &mdash; nothing to trust."><span class="opt__key">B</span><span>Site B</span>
+              <button class="opt" data-correct="false" data-explain-title="Site B &mdash; generic, but credible" data-explain-body="Three concrete proof points and one next step make it feel like a real product. It is forgettable, but it is not untrustworthy. Site C has no proof, no focus and no hierarchy, so nothing earns your trust."><span class="opt__key">B</span><span>Site B</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
               <button class="opt" data-correct="true"><span class="opt__key">C</span><span>Site C</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
-              <button class="opt" data-correct="false" data-explain-title="Site D &mdash; loud, but still legible" data-explain-body="Urgency badges and three buttons are pushy, yet there is one headline and one product idea. Site C has nine equal cards and no headline at all &mdash; that is why it loses trust fastest."><span class="opt__key">D</span><span>Site D</span>
+              <button class="opt" data-correct="false" data-explain-title="Site D &mdash; loud, but still legible" data-explain-body="Urgency badges and three buttons are pushy, yet there is still one headline and one product idea. You can understand the offer before you decide to leave. Site C has no headline at all, so it loses trust fastest."><span class="opt__key">D</span><span>Site D</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
             </div>
             <div class="explain" aria-live="polite">
@@ -600,7 +600,7 @@
               <div class="quiz" data-quiz>
                 <div class="quiz__q">Why is Website B better?</div>
                 <div class="quiz__opts quiz__opts--2">
-                  <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Better prompt</span>
+                  <button class="opt" data-correct="false" data-explain-title="Better prompt &mdash; the prompt never changed" data-explain-body="Both sites came from the exact same sentence, so the prompt cannot explain the gap. What changed was the judgement behind the output: name, voice, constraint and hierarchy. AI follows direction, and direction comes from the person."><span class="opt__key">A</span><span>Better prompt</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
                   <button class="opt" data-correct="true"><span class="opt__key">B</span><span>Better taste</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
@@ -684,7 +684,7 @@
               <div class="quiz" data-quiz>
                 <div class="quiz__q">Which is easier to design with?</div>
                 <div class="quiz__opts quiz__opts--2">
-                  <button class="opt" data-correct="false"><span class="opt__key">A</span><span>100 choices</span>
+                  <button class="opt" data-correct="false" data-explain-title="100 choices &mdash; freedom that stalls you" data-explain-body="With a hundred colours you start comparing instead of deciding. Every option asks for another micro-judgement, so doubt creeps in. Constraints remove the decisions that do not matter and let you move."><span class="opt__key">A</span><span>100 choices</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
                   <button class="opt" data-correct="true"><span class="opt__key">B</span><span>5 choices</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
@@ -837,13 +837,13 @@
               <div class="quiz" data-quiz>
                 <div class="quiz__q">A meditation app for women. Which style?</div>
                 <div class="quiz__opts quiz__opts--4">
-                  <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Cybercore</span>
+                  <button class="opt" data-correct="false" data-explain-title="Cybercore &mdash; the wrong emotional promise" data-explain-body="Cybercore signals speed, tech and edge, which fights the calm a meditation app must promise. The style would make the product feel tense before it says a word. Style has to match the feeling the product needs to deliver."><span class="opt__key">A</span><span>Cybercore</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
                   <button class="opt" data-correct="true"><span class="opt__key">B</span><span>Japandi</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
-                  <button class="opt" data-correct="false"><span class="opt__key">C</span><span>Brutalism</span>
+                  <button class="opt" data-correct="false" data-explain-title="Brutalism &mdash; loud where calm is needed" data-explain-body="Brutalism uses raw structure, heavy type and confrontation to make a statement. A meditation product needs quiet, softness and room to breathe. Choosing it would make the interface argue with its own purpose."><span class="opt__key">C</span><span>Brutalism</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
-                  <button class="opt" data-correct="false"><span class="opt__key">D</span><span>Graffiti</span>
+                  <button class="opt" data-correct="false" data-explain-title="Graffiti &mdash; energetic, not restful" data-explain-body="Graffiti brings street energy, layering and visual noise that demand attention. That is the opposite of the stillness a meditation session asks for. It might look expressive, but it breaks the promise of calm."><span class="opt__key">D</span><span>Graffiti</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
                 </div>
                 <div class="explain" aria-live="polite">
@@ -912,13 +912,13 @@
               <div class="quiz" data-quiz>
                 <div class="quiz__q">What feeling does this mood board create?</div>
                 <div class="quiz__opts quiz__opts--4">
-                  <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Chaos</span>
+                  <button class="opt" data-correct="false" data-explain-title="Chaos &mdash; not what these tiles say" data-explain-body="The board uses soft neutrals, wide spacing and low contrast, which settle the eye rather than agitate it. Nothing is clashing or crowded. If it felt chaotic, the colours and spacing would be fighting each other."><span class="opt__key">A</span><span>Chaos</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
-                  <button class="opt" data-correct="false"><span class="opt__key">B</span><span>Luxury</span>
+                  <button class="opt" data-correct="false" data-explain-title="Luxury &mdash; too rich for this palette" data-explain-body="Luxury usually leans on deep contrast, precious materials and a sense of exclusivity. This board is warm, natural and unpretentious instead. It reads as calm, not expensive."><span class="opt__key">B</span><span>Luxury</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
                   <button class="opt" data-correct="true"><span class="opt__key">C</span><span>Calm</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
-                  <button class="opt" data-correct="false"><span class="opt__key">D</span><span>Speed</span>
+                  <button class="opt" data-correct="false" data-explain-title="Speed &mdash; no urgency in this board" data-explain-body="Speed would show up as sharp angles, high contrast and tight, directional spacing. This board uses rounded forms and generous breathing room. It slows you down rather than pushing you forward."><span class="opt__key">D</span><span>Speed</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
                 </div>
                 <div class="explain" aria-live="polite">
@@ -996,7 +996,7 @@
               <div class="quiz" data-quiz>
                 <div class="quiz__q">Which is easier for AI?</div>
                 <div class="quiz__opts quiz__opts--2">
-                  <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Random CSS</span>
+                  <button class="opt" data-correct="false" data-explain-title="Random CSS &mdash; the model has to guess" data-explain-body="With arbitrary class names and scattered rules, the model must reconstruct your structure before it can change anything. It spends its attention on archaeology instead of design. Predictable structure produces better output."><span class="opt__key">A</span><span>Random CSS</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
                   <button class="opt" data-correct="true"><span class="opt__key">B</span><span>Tailwind</span>
                     <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
@@ -1072,11 +1072,11 @@ centred everything, three equal cards in a row.</pre>
           <div class="quiz" data-quiz>
             <div class="quiz__q">What does DESIGN.md preserve?</div>
             <div class="quiz__opts" style="grid-template-columns:1fr">
-              <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Installation guide</span>
+              <button class="opt" data-correct="false" data-explain-title="Installation guide &mdash; that belongs in README" data-explain-body="DESIGN.md carries visual direction, not setup steps. A new contributor looks in the README to learn how to install and run the project. Putting setup here would mix two different jobs and make both harder to find."><span class="opt__key">A</span><span>Installation guide</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
               <button class="opt" data-correct="true"><span class="opt__key">B</span><span>Taste</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
-              <button class="opt" data-correct="false"><span class="opt__key">C</span><span>Database config</span>
+              <button class="opt" data-correct="false" data-explain-title="Database config &mdash; not a design concern" data-explain-body="DESIGN.md is about palette, type, spacing and rules for visual decisions. Database settings belong in configuration or the README, depending on the audience. Keeping them out preserves the file’s single purpose."><span class="opt__key">C</span><span>Database config</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
             </div>
             <div class="explain" aria-live="polite">
@@ -1120,7 +1120,7 @@ centred everything, three equal cards in a row.</pre>
           <div class="code__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>README.md</span></div>
 <pre><span class="c"># KD Vibe Coding Deck</span>
 
-An interactive 21-page session on developing design
+An interactive 22-page session on developing design
 taste for AI-assisted building.
 
 <span class="k">## Install</span>
@@ -1150,9 +1150,9 @@ Node 18 or later.</pre>
             <div class="quiz__opts" style="grid-template-columns:1fr">
               <button class="opt" data-correct="true"><span class="opt__key">A</span><span>README</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
-              <button class="opt" data-correct="false"><span class="opt__key">B</span><span>DESIGN</span>
+              <button class="opt" data-correct="false" data-explain-title="DESIGN.md &mdash; the visual layer, not setup" data-explain-body="DESIGN.md answers how the project should look and feel. It does not explain dependencies or commands. Installation is a human question, and that belongs in the README."><span class="opt__key">B</span><span>DESIGN</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
-              <button class="opt" data-correct="false"><span class="opt__key">C</span><span>AGENT</span>
+              <button class="opt" data-correct="false" data-explain-title="AGENT.md &mdash; instructions for the model" data-explain-body="AGENT.md tells an AI how to work inside the project. A person trying to install the app is not the audience for those rules. The README is where a human starts."><span class="opt__key">C</span><span>AGENT</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
             </div>
             <div class="explain" aria-live="polite">
@@ -1223,9 +1223,9 @@ Run the build before reporting a task complete.</pre>
           <div class="quiz" data-quiz>
             <div class="quiz__q">Where does this belong? &mdash; "Use Tailwind. Avoid Bootstrap."</div>
             <div class="quiz__opts" style="grid-template-columns:1fr">
-              <button class="opt" data-correct="false"><span class="opt__key">A</span><span>README.md</span>
+              <button class="opt" data-correct="false" data-explain-title="README.md &mdash; for humans, not the model" data-explain-body="The README explains the project to a person who just opened it. A framework rule like this is not useful to that reader. The model is the one that needs to obey it, so it belongs in AGENT.md."><span class="opt__key">A</span><span>README.md</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
-              <button class="opt" data-correct="false"><span class="opt__key">B</span><span>DESIGN.md</span>
+              <button class="opt" data-correct="false" data-explain-title="DESIGN.md &mdash; taste, not tooling rules" data-explain-body="DESIGN.md stores visual direction: palette, type, spacing and mood. It does not tell the AI which CSS framework to use. That is an execution instruction, which is exactly what AGENT.md is for."><span class="opt__key">B</span><span>DESIGN.md</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
               <button class="opt" data-correct="true"><span class="opt__key">C</span><span>AGENT.md</span>
                 <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
