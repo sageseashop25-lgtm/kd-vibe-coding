@@ -33,6 +33,7 @@ Or upload `kd-vibe-coding-cloudflare.zip` as a Direct Upload. Deep links like `#
 - `index.html` — all 21 slides
 - `presenter-script.html` — full bilingual presenter run sheet (readable version)
 - `presenter-script.md` — same script, raw Markdown source
+- `prompt-log.html` — KD's prompts from the planning chat, shared for the team
 - `cohost.html` — co-host brief with the live build-session flow and paste-ready Discord messages
 - `css/styles.css` — design system (Dusty Lavender `#C9A0DC`, Light Academia × Japandi × Bento)
 - `css/components.css` — interactive widgets
