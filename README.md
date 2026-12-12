@@ -12,13 +12,21 @@ Open `http://localhost:8765`. Navigate with ← / → or click the dots. Press `
 
 ## Deploy
 
-This is a static site — no build step. For Cloudflare Pages:
+This is a static site — no build step.
 
+**Source repo:** https://github.com/sageseashop25-lgtm/kd-vibe-coding
+**Production branch:** `main` (this repo has no `master` branch)
+
+For Cloudflare Pages:
+
+- **Framework preset:** None
+- **Root directory:** leave empty
 - **Build command:** leave empty
-- **Output directory:** `.`
-- **Root directory:** `kd-vibe-coding` (if deploying from a monorepo)
+- **Build output directory:** `.`
+- **Production branch:** `main`
+- **Environment variables:** none
 
-Or drag the folder directly into Cloudflare Pages. Deep links like `#p12` work via `_redirects`.
+Or upload `kd-vibe-coding-cloudflare.zip` as a Direct Upload. Deep links like `#p12` work via `_redirects`.
 
 ## Structure
 
