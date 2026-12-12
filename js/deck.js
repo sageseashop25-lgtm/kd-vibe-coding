@@ -236,6 +236,12 @@
   $$('[data-quiz]').forEach(function (quiz) {
     var opts = $$('.opt', quiz);
     var explain = $('.explain', quiz);
+    var explainTitle = explain ? $('.explain__title', explain) : null;
+    var explainBody = explain ? $('p', explain) : null;
+    var defaultExplain = explain ? {
+      title: explainTitle ? explainTitle.innerHTML : '',
+      body: explainBody ? explainBody.innerHTML : ''
+    } : null;
     var chosen = null;        // currently chosen option, or null
     var chosenCorrect = false;
 
@@ -258,7 +264,15 @@
       });
       if (!isRight) opt.classList.add('is-wrong');
 
-      if (explain) explain.classList.add('is-shown');
+      if (explain) {
+        // Per-option explanation when provided; otherwise the quiz default.
+        var t = opt.dataset.explainTitle;
+        var b = opt.dataset.explainBody;
+        if (explainTitle) explainTitle.innerHTML = t || defaultExplain.title;
+        if (explainBody) explainBody.innerHTML = b || defaultExplain.body;
+        explain.classList.toggle('is-wrong-choice', !isRight);
+        explain.classList.add('is-shown');
+      }
     }
 
     opts.forEach(function (opt) {
@@ -277,7 +291,11 @@
         o.classList.remove('is-locked', 'is-correct', 'is-wrong');
         o.setAttribute('aria-pressed', 'false');
       });
-      if (explain) explain.classList.remove('is-shown');
+      if (explain) {
+        explain.classList.remove('is-shown', 'is-wrong-choice');
+        if (explainTitle) explainTitle.innerHTML = defaultExplain.title;
+        if (explainBody) explainBody.innerHTML = defaultExplain.body;
+      }
     });
   });
 

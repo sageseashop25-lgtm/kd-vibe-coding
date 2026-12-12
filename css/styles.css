@@ -356,6 +356,8 @@ em.accent{font-style:italic;color:var(--kd-700)}
   font-size:14.5px;line-height:1.6;color:var(--ink-2);
 }
 .explain.is-shown{display:block;animation:rise .5s var(--ease-out) both}
+.explain.is-wrong-choice{background:var(--bad-bg);border-color:#EBD8D0}
+.explain.is-wrong-choice .explain__title{color:var(--bad)}
 .explain strong{color:var(--ink)}
 .explain__title{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
 
