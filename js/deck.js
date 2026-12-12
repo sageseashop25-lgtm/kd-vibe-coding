@@ -176,9 +176,14 @@
   });
 
   /* overview */
-  function openOverview()  { elOv.classList.add('is-open'); }
+  function openOverview()  {
+    elOv.classList.add('is-open');
+    var c = $('[data-close-overview]');
+    if (c) c.focus();
+  }
   function closeOverview() { elOv.classList.remove('is-open'); }
   $$('[data-open-overview]').forEach(function (b) { b.addEventListener('click', openOverview); });
+  $$('[data-close-overview]').forEach(function (b) { b.addEventListener('click', closeOverview); });
   elOv.addEventListener('click', function (e) { if (e.target === elOv) closeOverview(); });
 
   /* keyboard help */

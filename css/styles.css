@@ -168,6 +168,13 @@ img,svg{display:block;max-width:100%}
   overflow-y:auto;
 }
 .overview.is-open{display:block}
+.overview__bar{
+  position:sticky;top:0;z-index:2;
+  width:var(--shell);margin:0 auto 18px;padding:6px 0 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:rgba(251,249,246,.97);backdrop-filter:blur(14px);
+}
+.overview__close{display:inline-flex;align-items:center;gap:8px;flex:none}
 .overview__grid{
   width:var(--shell);margin-inline:auto;
   display:grid;gap:14px;
